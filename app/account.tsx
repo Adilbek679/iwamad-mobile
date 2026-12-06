@@ -1,6 +1,6 @@
 import { Redirect } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { useAuth } from '../src/context/AuthContext';
 import { signOutUser } from '../src/lib/auth';
 import { decodeTokenPayload } from '../src/lib/jwt';
@@ -21,9 +21,13 @@ export default function AccountScreen() {
 
   if (status === 'loading') {
     return (
-      <View style={styles.container}>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={styles.content}
+        contentInsetAdjustmentBehavior="automatic"
+      >
         <Text style={styles.info}>Checking sign-in</Text>
-      </View>
+      </ScrollView>
     );
   }
 
@@ -32,7 +36,12 @@ export default function AccountScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    // contentInsetAdjustmentBehavior keeps the text below the see-through iOS header
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.content}
+      contentInsetAdjustmentBehavior="automatic"
+    >
       <Text style={styles.title}>Signed in as {user.email}</Text>
       {minutesLeft !== null && (
         <Text style={styles.info}>Token expires in {minutesLeft} min</Text>
@@ -40,16 +49,18 @@ export default function AccountScreen() {
       <Pressable onPress={() => signOutUser()} style={styles.button}>
         <Text style={styles.buttonText}>Sign out</Text>
       </Pressable>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
+    backgroundColor: '#fff',
+  },
+  content: {
     padding: 20,
     gap: 12,
-    backgroundColor: '#fff',
   },
   title: {
     fontSize: 20,
