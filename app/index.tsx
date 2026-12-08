@@ -2,7 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Link, router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-
+const broken: number = 'text';
 export default function HomeScreen() {
   const [likes, setLikes] = useState(0);
 
